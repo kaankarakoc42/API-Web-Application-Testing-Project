@@ -1,0 +1,25 @@
+{
+  "name": "api-web-testing-project",
+  "version": "1.0.0",
+  "description": "API & Web Application Testing Project - Practice Project",
+  "scripts": {
+    "test:postman": "newman run postman/collections/api-test-collection.json -e postman/environments/dev.json -r html --reporter-html-export reports/newman-report.html",
+    "test:postman:staging": "newman run postman/collections/api-test-collection.json -e postman/environments/staging.json -r html --reporter-html-export reports/newman-report-staging.html",
+    "test:postman:prod": "newman run postman/collections/api-test-collection.json -e postman/environments/prod.json -r html --reporter-html-export reports/newman-report-prod.html",
+    "test:postman:ci": "newman run postman/collections/api-test-collection.json -e postman/environments/dev.json -r cli,json --reporter-json-export reports/newman-results.json"
+  },
+  "keywords": [
+    "testing",
+    "api",
+    "postman",
+    "newman",
+    "automation",
+    "qa"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "newman": "^6.0.0",
+    "newman-reporter-html": "^1.0.5"
+  }
+}
