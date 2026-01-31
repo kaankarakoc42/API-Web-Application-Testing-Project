@@ -1,0 +1,80 @@
+name: API Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  schedule:
+    # Run tests nightly at 2 AM UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+    
+    - name: Install Python dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Install Newman
+      run: |
+        npm install -g newman
+        npm install -g newman-reporter-html
+    
+    - name: Start test application
+      run: |
+        python run.py &
+        sleep 5
+      env:
+        FLASK_ENV: development
+    
+    - name: Run Postman/Newman tests
+      run: |
+        newman run postman/collections/api-test-collection.json \
+          -e postman/environments/dev.json \
+          -r html,cli,json \
+          --reporter-html-export reports/newman-report.html \
+          --reporter-json-export reports/newman-results.json \
+          --env-var "base_url=http://localhost:5000"
+      continue-on-error: true
+    
+    - name: Run Python API tests
+      run: |
+        export API_BASE_URL=http://localhost:5000
+        export TEST_USERNAME=testuser
+        export TEST_PASSWORD=testpassword123
+        pytest tests/automated/api_tests.py -v --html=reports/pytest-report.html --self-contained-html
+      continue-on-error: true
+    
+    - name: Upload test reports
+      uses: actions/upload-artifact@v3
+      if: always()
+      with:
+        name: test-reports
+        path: |
+          reports/*.html
+          reports/*.json
+        retention-days: 30
+    
+    - name: Publish test results
+      if: always()
+      run: |
+        echo "## Test Results" >> $GITHUB_STEP_SUMMARY
+        echo "Test execution completed. Check artifacts for detailed reports." >> $GITHUB_STEP_SUMMARY
