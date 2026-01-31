@@ -1,0 +1,70 @@
+{
+  "users": {
+    "valid": {
+      "username": "testuser",
+      "email": "test@example.com",
+      "password": "SecurePass123!",
+      "firstName": "Test",
+      "lastName": "User"
+    },
+    "invalid": {
+      "email": "invalid-email",
+      "password": "123",
+      "username": ""
+    },
+    "security_test": {
+      "sql_injection": {
+        "username": "admin' OR '1'='1",
+        "email": "test@example.com",
+        "password": "SecurePass123!"
+      },
+      "xss": {
+        "username": "testuser",
+        "email": "test@example.com",
+        "password": "SecurePass123!",
+        "firstName": "<script>alert('XSS')</script>"
+      }
+    }
+  },
+  "api_endpoints": {
+    "base_url": "http://localhost:5000",
+    "auth": {
+      "login": "/api/auth/login",
+      "logout": "/api/auth/logout",
+      "refresh": "/api/auth/refresh"
+    },
+    "users": {
+      "list": "/api/users",
+      "create": "/api/users",
+      "get": "/api/users/{id}",
+      "update": "/api/users/{id}",
+      "delete": "/api/users/{id}"
+    }
+  },
+  "test_scenarios": {
+    "positive": [
+      "Valid login",
+      "Create user with valid data",
+      "Get user profile",
+      "List all users"
+    ],
+    "negative": [
+      "Invalid credentials",
+      "Missing required fields",
+      "Invalid email format",
+      "Weak password",
+      "SQL injection attempt",
+      "XSS attempt",
+      "Unauthorized access",
+      "Rate limit exceeded"
+    ],
+    "edge_cases": [
+      "Empty request body",
+      "Malformed JSON",
+      "Very long strings",
+      "Special characters",
+      "Unicode characters",
+      "Boundary values"
+    ]
+  }
+}
