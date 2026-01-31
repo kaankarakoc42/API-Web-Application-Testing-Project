@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Test Application{% endblock %}
+
+{% block content %}
+<h1>Welcome to Test Application</h1>
+<p>This is a test application designed for API and Web Application testing.</p>
+
+<h2>Features</h2>
+<ul>
+    <li>User Authentication (Login/Register)</li>
+    <li>REST API Endpoints</li>
+    <li>User Management</li>
+    <li>Input Validation</li>
+    <li>Rate Limiting</li>
+    <li>Security Features (XSS, SQL Injection Prevention)</li>
+</h2>
+
+<h2>API Endpoints</h2>
+<ul>
+    <li><strong>POST /api/auth/login</strong> - User login</li>
+    <li><strong>GET /api/users/profile</strong> - Get user profile</li>
+    <li><strong>GET /api/users</strong> - Get all users</li>
+    <li><strong>GET /api/users/{id}</strong> - Get user by ID</li>
+    <li><strong>POST /api/users</strong> - Create new user</li>
+</ul>
+
+<p><a href="{{ url_for('web.login_page') }}">Login</a> or <a href="{{ url_for('web.register_page') }}">Register</a> to get started.</p>
+{% endblock %}

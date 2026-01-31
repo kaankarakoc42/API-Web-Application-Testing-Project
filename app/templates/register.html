@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Test Application{% endblock %}
+
+{% block content %}
+<h1>Register</h1>
+
+{% if errors %}
+    {% for error in errors %}
+    <div class="error-message" id="error-message">
+        {{ error }}
+    </div>
+    {% endfor %}
+{% endif %}
+
+{% if success %}
+<div class="success-message">
+    {{ success }}
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('web.register_page') }}">
+    <div class="form-group">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <small>Password must be at least 8 characters with uppercase, lowercase, digit, and special character</small>
+    </div>
+    
+    <div class="form-group">
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="firstName">First Name:</label>
+        <input type="text" id="firstName" name="firstName">
+    </div>
+    
+    <div class="form-group">
+        <label for="lastName">Last Name:</label>
+        <input type="text" id="lastName" name="lastName">
+    </div>
+    
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="{{ url_for('web.login_page') }}">Login here</a></p>
+{% endblock %}
